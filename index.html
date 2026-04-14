@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Marry Me?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #fff;
+        }
+
+        .heart-ring {
+            position: absolute;
+            border-radius: 9999px;
+            background: rgba(236, 72, 153, 0.14);
+            pointer-events: none;
+            filter: blur(0.8px);
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        .heart-float {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: rgba(236, 72, 153, 0.92);
+            transform: translate(-50%, -50%) rotate(45deg);
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.22);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .heart-float::before,
+        .heart-float::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgba(236, 72, 153, 0.92);
+            top: -9px;
+            left: 0;
+        }
+
+        .heart-float::after {
+            left: 9px;
+            top: 0;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) translateY(0) rotate(45deg);
+                opacity: 0.85;
+            }
+
+            50% {
+                transform: translate(-50%, -50%) translateY(-18px) rotate(45deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.18;
+            }
+
+            50% {
+                transform: scale(1.16);
+                opacity: 0.24;
+            }
+        }
+
+        .quote-animate {
+            animation: fadeUp 0.7s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-title {
+            font-family: Poppins, sans-serif;
+            text-shadow: 0 10px 30px rgba(236, 72, 153, 0.08);
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen overflow-hidden bg-white text-slate-900">
+    <div class="absolute inset-0 overflow-hidden">
+        <span class="heart-ring left-12 top-20 h-32 w-32"></span>
+        <span class="heart-ring right-10 top-28 h-24 w-24"></span>
+        <span class="heart-ring left-1/2 top-40 h-28 w-28"></span>
+        <span class="heart-float left-16 top-28" style="animation-duration:5.4s;"></span>
+        <span class="heart-float right-20 top-52" style="animation-duration:6s;"></span>
+        <span class="heart-float left-1/2 top-64" style="animation-duration:5.8s;"></span>
+        <span class="heart-float right-1/4 top-16" style="animation-duration:6.4s;"></span>
+    </div>
+
+    <main class="relative z-10 flex min-h-screen items-center justify-center px-4 py-10">
+        <section
+            class="w-full max-w-xl rounded-[32px] border border-pink-100 bg-white/95 p-8 shadow-[0_24px_80px_rgba(236,72,153,0.16)] backdrop-blur-sm sm:p-10">
+            <div class="mx-auto flex w-full max-w-[280px] flex-col items-center gap-6">
+                <div
+                    class="relative flex h-[240px] w-[240px] items-center justify-center overflow-hidden rounded-full border border-pink-200 bg-pink-50 shadow-[0_18px_50px_rgba(236,72,153,0.14)] sm:h-[280px] sm:w-[280px]">
+                    <img id="proposal-image" src="" alt="Romantic proposal"
+                        class="h-full w-full object-cover transition-all duration-700 ease-in-out" />
+                    <div class="absolute inset-0 bg-gradient-to-br from-white/0 via-pink-50/50 to-pink-100/20"></div>
+                </div>
+
+                <h1
+                    class="main-title text-center text-2xl font-semibold leading-tight text-pink-600 sm:text-3xl md:text-4xl">
+                    Will You Marry Me?</h1>
+
+                <div class="flex w-full flex-col items-center gap-8 sm:flex-row sm:justify-center">
+                    <button id="yesButton"
+                        class="yes-btn inline-flex w-full items-center justify-center rounded-full bg-pink-500 px-10 py-4 text-base font-semibold text-white shadow-[0_18px_35px_-20px_rgba(236,72,153,0.65)] transition duration-300 ease-in-out hover:bg-pink-600 focus:outline-none focus:ring-4 focus:ring-pink-200 sm:w-auto">
+                        Yes
+                    </button>
+                    <div class="relative w-full sm:w-auto">
+                        <button id="noButton"
+                            class="no-btn inline-flex w-full items-center justify-center rounded-full border border-pink-200 bg-white px-10 py-4 text-base font-semibold text-pink-600 shadow-[0_16px_40px_-24px_rgba(236,72,153,0.7)] transition duration-300 ease-in-out disabled:cursor-not-allowed disabled:text-pink-400 disabled:border-pink-100 sm:w-auto"
+                            disabled>
+                            No
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quoteBox"
+                    class="mt-2 hidden rounded-3xl border border-pink-100 bg-pink-50/80 px-6 py-6 text-center text-sm leading-7 text-pink-700 shadow-[0_16px_50px_-30px_rgba(236,72,153,0.4)] sm:text-base">
+                    “I love you, not only for what you are, but for what I am when I am with you.”
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const imageEl = document.getElementById('proposal-image');
+        const yesButton = document.getElementById('yesButton');
+        const noButton = document.getElementById('noButton');
+        const quoteBox = document.getElementById('quoteBox');
+
+        const defaultImage = './Image/Excited.jpg';
+        const alertImage = './Image/Cry.jpg';
+        const happyImage = './Image/Love.jpg';
+
+        imageEl.src = defaultImage;
+
+        let yesClicked = false;
+
+        const wrapper = document.querySelector('section');
+        const noRect = noButton.getBoundingClientRect();
+        let offsetX = 0;
+        let offsetY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        const maxDistance = 140;
+        const moveLimit = 120;
+        let animationFrame;
+
+        function clamp(value, min, max) {
+            return Math.min(Math.max(value, min), max);
+        }
+
+        function updateButtonPosition() {
+            offsetX += (targetX - offsetX) * 0.16;
+            offsetY += (targetY - offsetY) * 0.16;
+            noButton.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+            animationFrame = requestAnimationFrame(updateButtonPosition);
+        }
+
+        function setAlertImage(active) {
+            if (yesClicked) {
+                imageEl.src = happyImage;
+            } else {
+                imageEl.src = active ? alertImage : defaultImage;
+            }
+        }
+
+        function handlePointerMove(event) {
+            const buttonRect = noButton.getBoundingClientRect();
+            const centerX = buttonRect.left + buttonRect.width / 2;
+            const centerY = buttonRect.top + buttonRect.height / 2;
+            const dx = event.clientX - centerX;
+            const dy = event.clientY - centerY;
+            const distance = Math.hypot(dx, dy);
+
+            if (distance < maxDistance) {
+                const directionX = dx / distance || 0;
+                const directionY = dy / distance || 0;
+                const pushX = -directionX * (maxDistance - distance) * 0.4;
+                const pushY = -directionY * (maxDistance - distance) * 0.25;
+                targetX = clamp(pushX, -moveLimit, moveLimit);
+                targetY = clamp(pushY, -moveLimit * 0.6, moveLimit * 0.6);
+                setAlertImage(true);
+            } else {
+                targetX = 0;
+                targetY = 0;
+                setAlertImage(false);
+            }
+        }
+
+        function handleMouseLeave() {
+            targetX = 0;
+            targetY = 0;
+            setAlertImage(false);
+        }
+
+        function showQuote() {
+            if (quoteBox.classList.contains('hidden')) {
+                quoteBox.classList.remove('hidden');
+                quoteBox.classList.add('quote-animate');
+            }
+        }
+
+        yesButton.addEventListener('click', () => {
+            yesClicked = true;
+            imageEl.src = happyImage;
+            yesButton.classList.add('scale-[1.02]');
+            setTimeout(() => yesButton.classList.remove('scale-[1.02]'), 200);
+            showQuote();
+            noButton.parentElement.classList.add('hidden');
+            document.querySelector('h1').textContent = 'I Will Marry You Toooooooo!';
+        });
+
+        wrapper.addEventListener('pointermove', handlePointerMove);
+        wrapper.addEventListener('pointerleave', handleMouseLeave);
+        document.addEventListener('touchmove', handlePointerMove, { passive: true });
+        document.addEventListener('touchend', handleMouseLeave);
+
+        updateButtonPosition();
+    </script>
+</body>
+
+</html>
